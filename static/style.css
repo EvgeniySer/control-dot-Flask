@@ -1,0 +1,12 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 1rem/1.55 system-ui,sans-serif; color: #21352d; background: #faf8f2; }
+header { background: #214537; }
+nav, main { max-width: 48rem; margin: auto; padding: 1rem 1.4rem; }
+nav { display: flex; justify-content: space-between; gap: 1rem; }
+nav a { color: white; } a { color: #215c43; }
+label { display: inline-block; } .fields label { display: grid; margin-bottom: .8rem; max-width: 24rem; }
+input,select,button { font: inherit; padding: .4rem .65rem; border: 1px solid #789284; border-radius: .3rem; }
+button { color: white; background: #215c43; cursor: pointer; }
+li { padding: .4rem 0; } dt { font-weight: bold; } dd { margin-left: 0; }
+[role=alert] { color: #932c27; }
+

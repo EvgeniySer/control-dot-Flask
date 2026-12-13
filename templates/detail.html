@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ hero.name }}</h1>
+<p>{{ 'Маг' if hero.kind == 'mage' else 'Воин' }}</p>
+<dl><dt>Сила</dt><dd>{{ hero.strength }}</dd><dt>Здоровье</dt><dd>{{ hero.health }}</dd>
+{% if hero.kind == 'mage' %}<dt>Мана</dt><dd>{{ hero.mana }}</dd>{% endif %}</dl>
+<p><a href="{{ url_for('edit', hero_id=hero.id) }}">Редактировать героя</a></p>
+<form method="post" action="{{ url_for('delete', hero_id=hero.id) }}" onsubmit="return confirm('Удалить этого героя?')"><button>Удалить героя</button></form>
+{% if opponents %}<h2>Тренировочный поединок</h2>
+<form method="post" action="{{ url_for('fight', hero_id=hero.id) }}"><label>Соперник <select name="opponent">{% for other in opponents %}<option value="{{ other.id }}">{{ other.name }} (№{{ other.id }})</option>{% endfor %}</select></label> <button>Начать бой</button></form>{% endif %}
+{% endblock %}

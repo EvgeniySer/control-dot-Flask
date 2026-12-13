@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Каталог героев</h1>
+<form method="get"><label>Поиск по имени <input type="search" name="q" value="{{ query }}"></label>
+<button>Найти</button> {% if query %}<a href="{{ url_for('index') }}">Сбросить</a>{% endif %}</form>
+<ul>{% for hero in heroes %}<li><a href="{{ url_for('detail', hero_id=hero.id) }}">{{ hero.name }}</a> · {{ 'Маг' if hero.kind == 'mage' else 'Воин' }}</li>
+{% else %}<li>{{ 'По этому запросу героев нет.' if query else 'Каталог пока пуст.' }}</li>{% endfor %}</ul>
+{% endblock %}

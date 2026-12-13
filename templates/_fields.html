@@ -1,0 +1,6 @@
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<label>Имя <input name="name" value="{{ hero.name }}" maxlength="60" required></label>
+<label>Класс <select name="kind"><option value="warrior" {% if hero.kind == 'warrior' %}selected{% endif %}>Воин</option><option value="mage" {% if hero.kind == 'mage' %}selected{% endif %}>Маг</option></select></label>
+<label>Сила <input type="number" name="strength" min="1" max="999" value="{{ hero.strength }}" required></label>
+<label>Здоровье <input type="number" name="health" min="1" max="999" value="{{ hero.health }}" required></label>
+<label>Мана (для мага) <input type="number" name="mana" min="0" max="999" value="{{ hero.mana }}"></label>
